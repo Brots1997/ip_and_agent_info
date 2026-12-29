@@ -27,7 +27,7 @@ class IpInfoMiddleware
         $result = Http::withoutVerifying()
             ->timeout(5)
             ->withHeaders(['Host' => 'ipinfo.io'])
-            ->get(config('services.ipinfo.ip_info_lite_url') . "/8.8.8.8", [
+            ->get(config('services.ipinfo.ip_info_lite_url') . '/' . $request->ip(), [
                 'token' => config('services.ipinfo.ip_info_token'),
             ]);
 
